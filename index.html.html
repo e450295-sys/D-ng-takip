@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Döngü">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#b0125a">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAD8klEQVR4Xu3cQW7bWhBEUSrICpyFZW6vL3NnYdlDBgIEQRZlFvn4urr7nrETMY+lS1n4+JfPt/cFeOYHx4I1jAOMAzrKAcoBHeUA5YCOcoByQEc5QDmgoxygHNBRDlAO6CgHKAd0lAOUAzrKAcoBHeUA5YCOcoByQEc5QDmgoxygHNBRDlAO6CgHKAd0lAOUAzrKAcoBHeUA5YCOcoByQEc5QDmg+6n/kXi///15fRF/f33Mv0rPqzrikuh/jP/t6X81YSWeVzVEgnHsOP0JK/G8qrGsxzHkBtwbEhLPqzqD728rw+/Bsgz4Oz2v6iSO5TjjBjzYkRDPqzqVXTkm3IMdCfG8qrN5jWPOPbja/lrbf/K4ma/1LaNxzD+XLa+45WfGmv+Ka1zGEXUir1/X86qmsRhH1D14/XzxvKqZ4scRew/W9uF5VZPFjwO2gsfh8Ab9Gg/Pq5ovchw+9+B+H55XFSJyHDAX9vW52xvU3I7v+4+jHFjFOGA2Dp4pqpAToxwwKwdSCChHSCELmH9uAeNAFowDfOaAjnKAckBHOUA5oKMcoBzQUQ44lSPkv1spYP65UQ44lQNZxJRjfiGzCzmxmHEgBcYBv88cIZ1MKuqsKAf8yrEsYW+IXKKysSzR5Qj8l6cQez48VmD5WLmKfXM4Cz8Zi3KEn4IhhzOxGAf9eOCwjPgPpPdMTiSczzm4lIPPH4Yn4DWO5s8Xn2Zc2Y2j7T7clmE6job7MFyG7zha7cNzGdbjaLIP22W4jwOxHD+Q9vnywzkbOcphfoK7+f+73Mth+NXQEP7LyFGOevtIsYxM4yjzy0uWZSQbBybL8ZnjJtHb7qlc159sHKkfLrmWkfWxku6Uk246Xzky/vKScc1Zy5FrH0mXkXscOFvWx0qWeOTNRoVyOJ++87Vtkbsczv3IvowK5fDcR4Fl1BmH1RcJNZZRahwYrsJnjhuHt6zDNYxSahzhD5dKy6j5WIm6Q1Gve55q5Yj65aXeMmqWY/4+Si6j8jhwXM3Hysx4VM1G/XKcfefO/vtjVS7H2f2ovYz65ThvH+WX0WUcw78c67CMRuPADvU/c9yMeruP+nv8NRrHkIdLn2V0fKwcubtH/mxGvcpx5JeXbsvoWI59+2i4jL7jwBYdHytqPHpmo3s5ttz1LT9TVd9ybOlH52V0L8frfTRfBuNY3QfLYBx4pftnjpv7VJCNK8bxuA+WcXP5fHunrXiKcmAV4wDjgI5ygHJARzlAOaCjHKAc0FEOUA7oKAcoB3SUA5QDOsoBygEd5QDlgI5ygHJARzlAOaCjHKAc0FEOUA7oKAcoB3SUA5QDOsoBygEd5QDlgI5yYNV/+y3p6Ijbev4AAAAASUVORK5CYII=">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAD8klEQVR4Xu3cQW7bWhBEUSrICpyFZW6vL3NnYdlDBgIEQRZlFvn4urr7nrETMY+lS1n4+JfPt/cFeOYHx4I1jAOMAzrKAcoBHeUA5YCOcoByQEc5QDmgoxygHNBRDlAO6CgHKAd0lAOUAzrKAcoBHeUA5YCOcoByQEc5QDmgoxygHNBRDlAO6CgHKAd0lAOUAzrKAcoBHeUA5YCOcoByQEc5QDmg+6n/kXi///15fRF/f33Mv0rPqzrikuh/jP/t6X81YSWeVzVEgnHsOP0JK/G8qrGsxzHkBtwbEhLPqzqD728rw+/Bsgz4Oz2v6iSO5TjjBjzYkRDPqzqVXTkm3IMdCfG8qrN5jWPOPbja/lrbf/K4ma/1LaNxzD+XLa+45WfGmv+Ka1zGEXUir1/X86qmsRhH1D14/XzxvKqZ4scRew/W9uF5VZPFjwO2gsfh8Ab9Gg/Pq5ovchw+9+B+H55XFSJyHDAX9vW52xvU3I7v+4+jHFjFOGA2Dp4pqpAToxwwKwdSCChHSCELmH9uAeNAFowDfOaAjnKAckBHOUA5oKMcoBzQUQ44lSPkv1spYP65UQ44lQNZxJRjfiGzCzmxmHEgBcYBv88cIZ1MKuqsKAf8yrEsYW+IXKKysSzR5Qj8l6cQez48VmD5WLmKfXM4Cz8Zi3KEn4IhhzOxGAf9eOCwjPgPpPdMTiSczzm4lIPPH4Yn4DWO5s8Xn2Zc2Y2j7T7clmE6job7MFyG7zha7cNzGdbjaLIP22W4jwOxHD+Q9vnywzkbOcphfoK7+f+73Mth+NXQEP7LyFGOevtIsYxM4yjzy0uWZSQbBybL8ZnjJtHb7qlc159sHKkfLrmWkfWxku6Uk246Xzky/vKScc1Zy5FrH0mXkXscOFvWx0qWeOTNRoVyOJ++87Vtkbsczv3IvowK5fDcR4Fl1BmH1RcJNZZRahwYrsJnjhuHt6zDNYxSahzhD5dKy6j5WIm6Q1Gve55q5Yj65aXeMmqWY/4+Si6j8jhwXM3Hysx4VM1G/XKcfefO/vtjVS7H2f2ovYz65ThvH+WX0WUcw78c67CMRuPADvU/c9yMeruP+nv8NRrHkIdLn2V0fKwcubtH/mxGvcpx5JeXbsvoWI59+2i4jL7jwBYdHytqPHpmo3s5ttz1LT9TVd9ybOlH52V0L8frfTRfBuNY3QfLYBx4pftnjpv7VJCNK8bxuA+WcXP5fHunrXiKcmAV4wDjgI5ygHJARzlAOaCjHKAc0FEOUA7oKAcoB3SUA5QDOsoBygEd5QDlgI5ygHJARzlAOaCjHKAc0FEOUA7oKAcoB3SUA5QDOsoBygEd5QDlgI5yYNV/+y3p6Ijbev4AAAAASUVORK5CYII=">
+<title>Döngü Takibi</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fff4f9;color:#3b2335;line-height:1.45;font-size:15px}
+.wrap{max-width:520px;margin:0 auto;padding:14px 14px 90px}
+h1{font-size:22px;margin:4px 0 12px}
+h2{font-size:17px;margin-bottom:8px}
+h3{font-size:15px;margin:12px 0 6px}
+h4{font-size:13px;margin:14px 0 6px;color:#7a1244;text-transform:uppercase;letter-spacing:.03em}
+p{margin-bottom:8px}
+.mut{color:#7b6173;font-size:13px}
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(120,30,80,.12)}
+.hero{border-left:6px solid #b0125a}
+.hero p{font-size:16px}
+.btn{background:#b0125a;color:#fff;border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:600;cursor:pointer}
+.btn.sec{background:#f7e3ee;color:#7a1244}
+.btn.ghost{background:#fff;color:#7a1244;border:1px solid #e3c4d5}
+.btn.danger{background:#fff;color:#a4122f;border:1px solid #e8a9b6}
+.btn.sm{padding:8px 12px;font-size:13px;border-radius:10px}
+.btn[disabled]{opacity:.5}
+.row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.row>*{flex:1}
+.row>.btn{flex:none}
+input,select{font:inherit;padding:10px;border:1px solid #e3c4d5;border-radius:10px;background:#fff;color:#3b2335;width:100%;min-width:0}
+label.l{display:block;font-size:13px;color:#7b6173;margin:8px 0 4px}
+.err{background:#fde7ec;color:#a4122f;border-radius:10px;padding:10px;margin:10px 0;font-size:14px}
+.note{background:#f6effb;color:#52307a;border-radius:10px;padding:10px;margin:10px 0;font-size:14px}
+.disc{font-size:12.5px;color:#6b4c5f;background:#fff;border:1px dashed #e3c4d5;border-radius:12px;padding:10px;margin-top:6px}
+.prog{font-size:13px;color:#7b6173;margin-bottom:6px}
+.bar{height:6px;background:#f3dfe9;border-radius:3px;margin-bottom:14px}
+.bar i{display:block;height:6px;background:#b0125a;border-radius:3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid #e3c4d5;background:#fff;color:#3b2335;border-radius:999px;padding:8px 12px;font:inherit;font-size:13.5px;cursor:pointer}
+.chip.on{background:#b0125a;border-color:#b0125a;color:#fff}
+.opt{display:block;width:100%;text-align:left;margin-bottom:8px;padding:12px;border-radius:12px;border:1px solid #e3c4d5;background:#fff;font:inherit;color:#3b2335;cursor:pointer}
+.opt.on{border-color:#b0125a;background:#fdeaf3;font-weight:600}
+.nav{padding-bottom:env(safe-area-inset-bottom);position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #f0d5e3;display:flex;justify-content:center}
+.nav button{flex:1;max-width:170px;padding:13px 4px;background:none;border:0;border-top:3px solid transparent;font:inherit;font-size:13.5px;color:#7b6173;cursor:pointer}
+.nav button.on{color:#b0125a;font-weight:700;border-top-color:#b0125a}
+.mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.mh b{font-size:16px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.dow{text-align:center;font-size:12px;color:#7b6173;padding:2px 0}
+.blank{aspect-ratio:1}
+.cell{aspect-ratio:1;border-radius:10px;border:1.5px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;font:inherit;font-size:14px;background:#faf5f8;cursor:pointer;color:#3b2335;padding:0}
+.cell.period{--c:#b0125a;--ca:rgba(176,18,90,.28);--s:#b0125a}
+.cell.follicular{--c:#f7b5d0;--ca:rgba(247,181,208,.40);--s:#e07aa8}
+.cell.ovulation{--c:#ff2e9a;--ca:rgba(255,46,154,.28);--s:#ff2e9a}
+.cell.fertile{--c:#d4a5f5;--ca:rgba(212,165,245,.40);--s:#a56ad0}
+.cell.luteal{--c:#b7c0f2;--ca:rgba(183,192,242,.40);--s:#7f8ad6}
+.cell.act{background:var(--c)}
+.cell.pred{background:var(--ca);border:1.5px dashed var(--s)}
+.cell.period.act,.cell.ovulation.act{color:#fff;font-weight:700}
+.cell.today{box-shadow:0 0 0 2px #3b2335}
+.cell.sel{outline:2px solid #3b2335;outline-offset:1px}
+.dots{display:flex;gap:2px;height:5px;margin-top:2px}
+.dots i{width:5px;height:5px;border-radius:50%;display:block}
+.dots .s{background:#3b2335}
+.dots .p{background:#7a3fb0}
+.dots .o{background:#fff;border:1.5px solid #3b2335}
+.leg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12.5px;margin-top:12px;color:#5b4256}
+.leg span{display:inline-flex;align-items:center;gap:5px}
+.sw{width:14px;height:14px;border-radius:4px;display:inline-block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:#fff7fb;border:1px solid #f3dfe9;border-radius:12px;padding:10px}
+.stat small{display:block;color:#7b6173;font-size:12px}
+.stat b{font-size:20px}
+.stat em{font-style:normal;color:#7b6173;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:6px 4px;border-bottom:1px solid #f3dfe9;text-align:left}
+th{font-size:12px;color:#7b6173;font-weight:600}
+.ov{position:fixed;inset:0;background:rgba(40,10,30,.45);display:flex;align-items:flex-end;justify-content:center;z-index:5}
+.sh{background:#fff;width:100%;max-width:520px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px}
+.shh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:17px}
+.x{border:0;background:#f7e3ee;border-radius:50%;width:32px;height:32px;font-size:14px;cursor:pointer;color:#7a1244}
+.badge{display:inline-block;font-size:12px;border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.badge.a{background:#b0125a;color:#fff}
+.badge.t{background:#fff;border:1.5px dashed #b0125a;color:#7a1244}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #f6e6ee;font-size:14.5px}
+.kv span:first-child{color:#7b6173;flex:none}
+.kv span:last-child{text-align:right}
+.rel{display:inline-block;font-size:12.5px;border-radius:999px;padding:3px 10px;background:#f6effb;color:#52307a;margin-top:6px}
+svg text{font-family:inherit}
+
+.greet h1{margin:0 0 2px}
+.q{font-size:17px;color:#7a1244;margin:0 0 10px}
+.mreply{margin:10px 0 0;font-size:14.5px;background:#fdeaf3;border-radius:10px;padding:10px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes popIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+@keyframes stepIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes stepBack{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes barw{from{width:var(--f,0%)}}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.2)}100%{transform:scale(1)}}
+.e-page>*{animation:fadeUp .4s ease-out both}
+.e-page>*:nth-child(2){animation-delay:.06s}
+.e-page>*:nth-child(3){animation-delay:.12s}
+.e-page>*:nth-child(4){animation-delay:.18s}
+.e-page>*:nth-child(5){animation-delay:.24s}
+.e-page>*:nth-child(n+6){animation-delay:.3s}
+.e-step{animation:stepIn .32s ease-out}
+.e-stepb{animation:stepBack .32s ease-out}
+.e-step .bar i,.e-stepb .bar i{animation:barw .45s ease-out}
+.ov.e-sheet{animation:fadeIn .2s ease-out}
+.ov.e-sheet .sh{animation:slideUp .3s cubic-bezier(.2,.8,.2,1)}
+.cal.e-month .cell{animation:popIn .28s ease-out both;animation-delay:calc(var(--i,1)*10ms)}
+.e-page .bp{transform-box:fill-box;transform-origin:bottom;animation:grow .6s ease-out both}
+.chip.pop{animation:bump .4s ease-out}
+.mreply.pop2{animation:fadeUp .35s ease-out}
+.btn,.chip,.opt,.cell,.nav button,.x{transition:background-color .18s,color .18s,border-color .18s,transform .12s}
+.btn:active,.chip:active,.opt:active,.cell:active{transform:scale(.95)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+textarea.codebox{width:100%;height:84px;font:12px monospace;padding:10px;border:1px solid #e3c4d5;border-radius:10px;color:#3b2335;margin-top:10px}
+a.btn{display:block;text-align:center;text-decoration:none;margin-top:8px}
+.warn{background:#fff3e0;color:#7a4a00;border-radius:12px;padding:10px 12px;font-size:13.5px;margin-bottom:12px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function(){
+'use strict';
+var DAY=86400000;
+var MN=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+var DN=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
+var SYM={kramp:'Kramp',yorgunluk:'Yorgunluk',siskinlik:'Şişkinlik',bas:'Baş ağrısı',ruh:'Duygu durum değişimi',gogus:'Göğüs hassasiyeti',akne:'Akne',istah:'İştah değişimi',uyku:'Uyku sorunu',sirt:'Bel/sırt ağrısı'};
+var COMMON={
+ period:'Kramp, yorgunluk, bel veya sırt ağrısı ve duygu durum değişimleri bazı kişilerde görülebilir.',
+ follicular:'Enerjinin artması ve ruh halinin daha dengeli hissedilmesi bazı kişilerde görülebilir.',
+ fertile:'Akıntıda artış veya kıvam değişikliği ve hafif enerji artışı bazı kişilerde görülebilir.',
+ ovulation:'Akıntıda değişim, hafif alt karın ağrısı ve göğüs hassasiyeti bazı kişilerde görülebilir.',
+ luteal:'Şişkinlik, göğüs hassasiyeti, yorgunluk, iştah değişimi ve duygu durum dalgalanmaları bazı kişilerde görülebilir.',
+ unknown:'Bu gün için tahmin oluşturacak yeterli veri yok.'
+};
+var PHL={period:'Regl dönemi',follicular:'Foliküler faz',fertile:'Foliküler faz · doğurganlık penceresi',ovulation:'Ovülasyon aralığı',luteal:'Luteal faz',unknown:'Tahmin için yeterli veri yok'};
+var DISC='ÖNEMLİ: Takvim hesaplamaları tıbbi ölçüm değildir. Ovülasyon, doğurganlık ve regl tarihleri yalnızca tahmindir. Gebelikten korunma amacıyla kullanılmamalıdır.';
+
+function pd(s){var p=s.split('-').map(Number);return Math.round(Date.UTC(p[0],p[1]-1,p[2])/DAY)}
+function fd(n){return new Date(n*DAY).toISOString().slice(0,10)}
+function tn(){var t=new Date();return Math.round(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/DAY)}
+function dt(n){return new Date(n*DAY)}
+function fmt(n){var d=dt(n);return d.getUTCDate()+' '+MN[d.getUTCMonth()]+' '+d.getUTCFullYear()}
+function fs(n){var d=dt(n);return d.getUTCDate()+' '+MN[d.getUTCMonth()].slice(0,3)}
+function rng(a,b){return a===b?fs(a):fs(a)+' – '+fs(b)}
+function mean(a){return a.reduce(function(x,y){return x+y},0)/a.length}
+function lc(s){return s.toLocaleLowerCase('tr')}
+
+/* ---------- Depolama ---------- */
+var KEY='dongu-takip-v1',mem=null;
+var storeOK=(function(){try{localStorage.setItem('__t','1');localStorage.removeItem('__t');return true}catch(e){return false}})();
+var WARN='<div class="warn">⚠ Bu ortamda kayıtlar kalıcı saklanamıyor olabilir (sohbet içi önizleme, uygulama içi tarayıcı veya gizli sekme gibi). Dosyayı telefonun veya bilgisayarın normal tarayıcısında aç. Kayıt kaybetmemek için Kayıtlar sekmesinden yedek kodu alıp sakla.</div>';
+function load(){
+ try{var r=localStorage.getItem(KEY);if(r)return JSON.parse(r)}catch(e){}
+ try{var r2=sessionStorage.getItem(KEY);if(r2)return JSON.parse(r2)}catch(e){}
+ try{if(window.name.indexOf('DTK:')===0)return JSON.parse(decodeURIComponent(window.name.slice(4)))}catch(e){}
+ return mem;
+}
+function save(){
+ var j=JSON.stringify(S),ok=false;
+ try{mem=JSON.parse(j)}catch(e){}
+ try{localStorage.setItem(KEY,j);ok=localStorage.getItem(KEY)===j}catch(e){}
+ try{sessionStorage.setItem(KEY,j)}catch(e){}
+ try{window.name='DTK:'+encodeURIComponent(j)}catch(e){}
+ storeOK=ok;
+}
+function restore(txt){
+ var m=String(txt||'').match(/DB1\.([A-Za-z0-9+\/=]+)/);
+ if(!m)return false;
+ try{
+  var o=JSON.parse(decodeURIComponent(escape(atob(m[1]))));
+  if(!o||!Array.isArray(o.starts))return false;
+  var num=function(x){return typeof x==='number'&&isFinite(x)};
+  var sh=o.share||{};
+  var ns={setup:true,starts:o.starts.filter(num),bleed:(num(o.bleed)&&o.bleed>=1&&o.bleed<=14)?Math.round(o.bleed):5,
+   regular:['regular','irregular','unknown'].indexOf(o.regular)>=0?o.regular:'unknown',
+   tracks:Array.isArray(o.tracks)?o.tracks.filter(function(x){return x==='test'||x==='gozlem'||x==='yok'}):[],
+   obs:(Array.isArray(o.obs)?o.obs:[]).filter(function(x){return x&&num(x.d)&&(x.type==='test'||x.type==='gozlem')}).map(function(x){return {d:x.d,type:x.type}}),
+   sym:{},mood:{},name:(typeof o.name==='string'&&o.name.trim())?o.name.trim().slice(0,30):'Rana',
+   share:{mood:!!sh.mood,phase:!!sh.phase,period:!!sh.period}};
+  Object.keys(o.sym||{}).forEach(function(k){
+   if(/^\d+$/.test(k)&&Array.isArray(o.sym[k])){var a=o.sym[k].filter(function(x){return SYM[x]});if(a.length)ns.sym[k]=a}
+  });
+  Object.keys(o.mood||{}).forEach(function(k){if(/^\d+$/.test(k)&&MOODS[o.mood[k]])ns.mood[k]=o.mood[k]});
+  S=ns;sortStarts();sortObs();save();return true;
+ }catch(e){return false}
+}
+function mkBackup(){return 'DB1.'+btoa(unescape(encodeURIComponent(JSON.stringify(S))))}
+function backupCard(){
+ var h='<div class="card"><h2>💾 Yedekle ve geri yükle</h2><p class="mut">Verilerin yalnızca bu tarayıcıda durur. Tarayıcı verisi silinirse ya da başka cihaza geçersen kaybolur. Yedek kodunu not defterine ya da kendine mesaj olarak sakla.</p>';
+ h+='<button class="btn sec" data-a="mkbackup">Yedek kodu oluştur</button>';
+ if(V.backup)h+='<textarea class="codebox" id="bkBox" readonly>'+esc(V.backup)+'</textarea><button class="btn" style="margin-top:8px" data-a="copybk">'+(V.bkCopied?'Kopyalandı ✓':'Kopyala')+'</button>';
+ h+='<label class="l" style="margin-top:14px">Yedekten geri yükle</label><textarea class="codebox" id="rsBox" placeholder="DB1.xxxx..." style="margin-top:0"></textarea>';
+ if(V.rerr)h+='<div class="err">'+V.rerr+'</div>';
+ h+='<button class="btn ghost" style="margin-top:8px" data-a="dorestore">Geri yükle</button><p class="mut" style="margin-top:8px">Geri yükleme mevcut kayıtlarının yerine geçer.</p></div>';
+ return h;
+}
+var S=load()||{setup:false,starts:[],bleed:5,regular:'unknown',tracks:[],obs:[],sym:{}};
+S.mood=S.mood||{};S.name=S.name||'Rana';S.share=S.share||{mood:false,phase:false,period:false};
+var ENTER={page:true,sheet:false,month:false,step:0,mood:''};
+var MOODS={iyi:['😊','İyi'],enerjik:['⚡','Enerjik'],sakin:['😌','Sakin'],yorgun:['😴','Yorgun'],gergin:['😣','Gergin'],hassas:['🥺','Hassas'],agrili:['🤕','Ağrılı']};
+var V={tab:'cal',month:null,sel:null,reset:false,code:'',copied:false,backup:'',bkCopied:false,rerr:''};
+var W={prevP:0,step:0,dates:['','','','','',''],bleed:5,regular:'unknown',tracks:[],obs:[],err:''};
+(function(){var t=dt(tn());V.month={y:t.getUTCFullYear(),m:t.getUTCMonth()}})();
+
+/* ---------- Hesaplama motoru ---------- */
+function pmsVals(){
+ var st=S.starts,out=[];
+ for(var i=0;i<st.length-1;i++){
+  var a=st[i]+S.bleed,b=st[i+1],e=null;
+  for(var x=Math.max(a,b-14);x<b;x++){if(S.sym[x]&&S.sym[x].length){e=x;break}}
+  if(e!==null)out.push(b-e);
+ }
+ return out;
+}
+function model(){
+ var st=S.starts,n=st.length,m={n:n,ready:false,lens:[],bleed:S.bleed};
+ for(var i=1;i<n;i++)m.lens.push(st[i]-st[i-1]);
+ m.good=m.lens.filter(function(l){return l>=15&&l<=90});
+ m.skipped=m.lens.length-m.good.length;
+ if(m.good.length>=1){
+  var rec=m.good.slice(-6);
+  m.rec=rec.length;
+  m.avgExact=mean(rec);m.avg=Math.round(m.avgExact);
+  m.avgAll=mean(m.good);
+  m.min=Math.min.apply(null,m.good);m.max=Math.max.apply(null,m.good);
+  m.sd=Math.sqrt(mean(rec.map(function(x){return Math.pow(x-m.avgExact,2)})));
+  m.irreg=S.regular==='irregular'||(rec.length>=2&&Math.max.apply(null,rec)-Math.min.apply(null,rec)>7);
+  var mg=n<=3?3:Math.max(2,Math.ceil(m.sd*1.2));
+  if(m.irreg)mg+=2;
+  m.margin=Math.min(mg,8);
+  m.ready=true;
+  m.next=st[n-1]+m.avg;
+  m.late=tn()>m.next+m.margin;
+ }else{m.margin=3}
+ var byCycle={};
+ S.obs.forEach(function(o){
+  var ns=null;for(var j=0;j<st.length;j++){if(st[j]>o.d){ns=st[j];break}}
+  var has=st.some(function(s){return s<=o.d});
+  if(ns!==null&&has&&byCycle[ns]===undefined){var l=ns-o.d-1;if(l>=7&&l<=18)byCycle[ns]=l}
+ });
+ m.lut=Object.keys(byCycle).map(function(k){return byCycle[k]});
+ m.lutN=m.lut.length;
+ m.lutPersonal=m.lutN>=3;
+ m.lutVal=m.lutPersonal?Math.round(mean(m.lut)):14;
+ m.ovHalf=Math.max(1,Math.ceil(m.margin/2));
+ m.rel=n<=1?0:n<=3?1:n<=6?2:3;
+ m.pv=pmsVals();
+ return m;
+}
+function layout(L,ovNo,half,bleed){
+ ovNo=Math.max(bleed+1,Math.min(ovNo,L-1));
+ var ovS=Math.max(ovNo-half,bleed+1),ovE=Math.min(ovNo+half,L-1),fS=Math.max(ovS-4,bleed+1);
+ return {L:L,ovNo:ovNo,ovS:ovS,ovE:ovE,fS:fS,bleed:bleed};
+}
+function phaseOf(l,cd){
+ if(cd<=l.bleed)return 'period';
+ if(cd<l.fS)return 'follicular';
+ if(cd<l.ovS)return 'fertile';
+ if(cd<=l.ovE)return 'ovulation';
+ return 'luteal';
+}
+function cycleFor(d,m){
+ var st=S.starts,n=st.length;
+ if(!n||d<st[0])return null;
+ for(var i=0;i<n-1;i++){if(d>=st[i]&&d<st[i+1])return {start:st[i],len:st[i+1]-st[i],type:'past'}}
+ var last=st[n-1],diff=d-last;
+ if(!m.ready)return diff<60?{start:last,len:null,type:'cur'}:null;
+ function B(k){return last+Math.round(k*m.avgExact)}
+ if(m.late&&d>=B(1)){return d>tn()?null:{start:last,len:B(1)-last,type:'cur'}}
+ for(var k=0;k<=3;k++){if(d<B(k+1))return {start:B(k),len:B(k+1)-B(k),type:k===0?'cur':'fut'}}
+ return null;
+}
+function info(d,m){
+ var c=cycleFor(d,m);
+ if(!c)return null;
+ var cd=d-c.start+1,r={c:c,cd:cd};
+ r.actualPeriod=S.starts.some(function(s){return d>=s&&d<s+S.bleed});
+ r.actualOv=S.obs.some(function(o){return o.d===d});
+ if(!c.len){r.phase=cd<=S.bleed?'period':'unknown';r.pred=!r.actualPeriod;return r}
+ var ob=null;
+ for(var i=0;i<S.obs.length;i++){if(S.obs[i].d>=c.start&&S.obs[i].d<c.start+c.len){ob=S.obs[i];break}}
+ var lay=ob?layout(c.len,ob.d-c.start+1,1,S.bleed):layout(c.len,c.len-m.lutVal,m.ovHalf,S.bleed);
+ r.lay=lay;r.obsCycle=!!ob;
+ r.late=cd>c.len;
+ r.phase=r.late?'luteal':phaseOf(lay,cd);
+ r.pred=!(r.actualPeriod||r.actualOv);
+ r.ovRange=[c.start+lay.ovS-1,c.start+lay.ovE-1];
+ r.fert=[c.start+lay.fS-1,c.start+lay.ovE-1];
+ if(!r.late){
+  r.next=c.start+c.len;r.dn=r.next-d;
+  if(c.type!=='past'&&m.pv.length){
+   var hi=Math.max.apply(null,m.pv),lo=Math.min.apply(null,m.pv);
+   if(m.pv.length===1){hi+=1;lo=Math.max(1,lo-1)}
+   r.pmsWin=[hi,lo];
+   if(r.dn<=hi&&r.dn>=lo)r.pms='onset';else if(r.dn<lo)r.pms='during';
+  }
+ }
+ return r;
+}
+function expected(d,inf){
+ var st=S.starts,cnt={};
+ for(var i=0;i<st.length-1;i++){
+  if(st[i]===inf.c.start)continue;
+  var a=st[i],b=st[i+1],seen={};
+  for(var x=a;x<b;x++){
+   var ks=S.sym[x];if(!ks)continue;
+   var cdx=x-a+1,dnx=b-x;
+   var ok=(inf.phase==='luteal'&&inf.dn!=null)?Math.abs(dnx-inf.dn)<=1:Math.abs(cdx-inf.cd)<=1;
+   if(ok)ks.forEach(function(k){seen[k]=1});
+  }
+  Object.keys(seen).forEach(function(k){cnt[k]=(cnt[k]||0)+1});
+ }
+ return Object.keys(cnt).map(function(k){return [k,cnt[k]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,4);
+}
+function relText(m){
+ var t;
+ if(m.n===0)t='Henüz regl kaydı yok.';
+ else if(m.n===1)t='Tek regl kaydı var: kişisel ortalama oluşturulmadı. Tahmin için en az bir başlangıç tarihi daha ekle.';
+ else if(m.n<=3)t='Düşük güvenilirlik: az kayda dayalı bir başlangıç tahmini.';
+ else if(m.n<=6)t='Orta güvenilirlik: geçmiş döngülerdeki değişkenlik hesaba katılıyor.';
+ else t='Daha yüksek güvenilirlik: kişisel istatistikler daha kapsamlı hesaplanıyor.';
+ if(m.irreg)t+=' Döngülerin düzensiz göründüğü için tahmin aralıkları genişletildi.';
+ return t;
+}
+function relShort(m){return ['Kayıt yetersiz','Düşük güvenilirlik','Orta güvenilirlik','Daha yüksek güvenilirlik'][m.rel]}
+
+/* ---------- Yardımcılar ---------- */
+function sortStarts(){S.starts=S.starts.filter(function(x,i,a){return a.indexOf(x)===i}).sort(function(a,b){return a-b})}
+function sortObs(){S.obs.sort(function(a,b){return a.d-b.d})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+/* ---------- Kurulum sihirbazı ---------- */
+var DATE_LABELS=['1. Son regl başlangıcın','2. Ondan önceki regl başlangıcın','3. Daha önceki','4. Daha önceki','5. Daha önceki','6. Daha önceki'];
+function wiz(){
+ var max=fd(tn()),h='<div class="wrap'+(ENTER.page?' e-page':'')+'">'+(storeOK?'':WARN)+'<div class="card'+(ENTER.step>0?' e-step':ENTER.step<0?' e-stepb':'')+'">';
+ if(W.step>0)h+='<div class="prog">Adım '+W.step+' / 6</div><div class="bar"><i style="width:'+(W.step/6*100)+'%;--f:'+W.prevP+'%"></i></div>';
+ if(W.step===0){
+  h+='<h1>Merhaba '+esc(S.name)+' 🌸</h1><p class="q">Bugün nasıl hissediyorsun?</p>'+moodBlock(null)+'<p style="margin-top:14px">Sana özel döngü tahminleri için birkaç soru soracağım. Geçmiş regl tarihlerini girdikçe tahminler kişiselleşir.</p>';
+  h+='<div class="note">Hatırlamadığın bilgileri boş bırakabilirsin. Verilerin yalnızca bu cihazda, tarayıcında saklanır.</div>';
+  h+='<p class="mut">'+DISC+'</p><button class="btn" data-a="wnext">Başlayalım</button>';
+  h+='<button class="btn ghost" style="margin-top:8px;width:100%" data-a="wrs">Yedek kodum var</button>';
+  if(W.rs){h+='<textarea class="codebox" id="rsBox" placeholder="DB1.xxxx..."></textarea>'+(V.rerr?'<div class="err">'+V.rerr+'</div>':'')+'<button class="btn" style="margin-top:8px;width:100%" data-a="dorestore">Geri yükle</button>'}
+ }else if(W.step===1){
+  h+='<h2>Geçmiş regl başlangıç tarihlerin</h2>';
+  h+='<p>Son regl başlangıç tarihin ne zamandı? Ondan önceki hangi tarihti? Daha önceki başlangıçları hatırlıyorsan onları da ekle (en fazla 6).</p>';
+  h+='<p class="mut">Hatırlamadığın tarihleri boş bırak. En az 2-3 tarih girmen tahminleri iyileştirir; 6 tarih daha da iyi olur.</p>';
+  for(var i=0;i<6;i++){
+   h+='<label class="l">'+DATE_LABELS[i]+'</label><div class="row"><input type="date" max="'+max+'" value="'+W.dates[i]+'" data-in="wd" data-i="'+i+'"><button class="btn ghost sm" data-a="wclr" data-i="'+i+'">Boş bırak</button></div>';
+  }
+ }else if(W.step===2){
+  h+='<h2>Regl kanaman genellikle kaç gün sürüyor?</h2><label class="l">Gün sayısı (1-14)</label><input type="number" min="1" max="14" value="'+W.bleed+'" data-in="wbleed">';
+ }else if(W.step===3){
+  h+='<h2>Döngülerin genellikle düzenli mi?</h2>';
+  [['regular','Evet, genellikle düzenli'],['irregular','Hayır, düzensiz'],['unknown','Emin değilim']].forEach(function(o){
+   h+='<button class="opt'+(W.regular===o[0]?' on':'')+'" data-a="wreg" data-v="'+o[0]+'">'+o[1]+'</button>';
+  });
+ }else if(W.step===4){
+  h+='<h2>Yumurtlama gününü takip ediyor musun?</h2><p class="mut">Ovülasyon testi veya başka bir yöntemle. Birden fazla seçebilirsin.</p>';
+  [['test','Ovülasyon testi kullanıyorum'],['gozlem','Vücut gözlemi (akıntı, bazal ısı vb.)'],['yok','Takip etmiyorum']].forEach(function(o){
+   h+='<button class="opt'+(W.tracks.indexOf(o[0])>=0?' on':'')+'" data-a="wtrack" data-v="'+o[0]+'">'+o[1]+'</button>';
+  });
+ }else if(W.step===5){
+  h+='<h2>Yumurtlama dönemine ait geçmiş gözlemlerin var mı?</h2><p class="mut">Pozitif ovülasyon testi veya kendi gözlemin olan günleri ekleyebilirsin. Test ve gözlemler ayrı kaydedilir. Yoksa boş geçebilirsin.</p>';
+  W.obs.forEach(function(o,i){
+   h+='<div class="row"><input type="date" max="'+max+'" value="'+o.date+'" data-in="wod" data-i="'+i+'"><select data-in="wot" data-i="'+i+'"><option value="test"'+(o.type==='test'?' selected':'')+'>Test</option><option value="gozlem"'+(o.type==='gozlem'?' selected':'')+'>Gözlem</option></select><button class="btn ghost sm" data-a="wobsdel" data-i="'+i+'">Sil</button></div>';
+  });
+  h+='<button class="btn sec sm" data-a="wobsadd">+ Gözlem ekle</button>';
+ }else if(W.step===6){
+  var ns=W.dates.filter(Boolean).map(pd).sort(function(a,b){return a-b});
+  h+='<h2>Özet</h2>';
+  if(!ns.length)h+='<p>Henüz regl tarihi girmedin. Sonra takvimden kaydedebilirsin.</p>';
+  else{
+   h+='<table><tr><th>Regl başlangıcı</th><th>Sonrakine kadar</th></tr>';
+   var odd=false;
+   ns.forEach(function(x,i){
+    var g=i<ns.length-1?ns[i+1]-x:null,w='';
+    if(g!==null&&(g<18||g>60)){w=' ⚠';odd=true}
+    h+='<tr><td>'+fmt(x)+'</td><td>'+(g===null?'—':g+' gün'+w)+'</td></tr>';
+   });
+   h+='</table>';
+   if(odd)h+='<div class="note">⚠ ile işaretli aralıklar alışılmışın dışında. Tarihi yanlış girdiysen geri dönüp düzeltebilirsin.</div>';
+   if(ns.length<2)h+='<div class="note">Tek tarih girdin: kişisel ortalama için en az 2 tarih gerekir. Yeni regl başlangıçlarını kaydettikçe tahminler başlar.</div>';
+   else if(ns.length<4)h+='<div class="note">2-3 tarihle başlangıç tahmini yapılır ama güvenilirlik düşük olur.</div>';
+  }
+  h+='<p class="mut">Regl süresi: '+W.bleed+' gün · Döngü düzeni: '+({regular:'düzenli',irregular:'düzensiz',unknown:'belirsiz'})[W.regular]+'</p>';
+ }
+ if(W.err)h+='<div class="err">'+W.err+'</div>';
+ if(W.step>0){
+  h+='<div class="row" style="margin-top:14px"><button class="btn ghost" data-a="wback">Geri</button><button class="btn" data-a="wnext">'+(W.step===6?'Kurulumu tamamla':'Devam')+'</button></div>';
+ }
+ return h+'</div></div>';
+}
+function wnext(){
+ W.err='';var t=tn();
+ if(W.step===1){
+  var ns=W.dates.filter(Boolean).map(pd);
+  if(ns.some(function(x){return x>t})){W.err='Gelecekteki bir tarih girilemez.';return}
+  if(ns.some(function(x){return x<t-1826})){W.err='5 yıldan eski tarih girilemez. Yılı kontrol eder misin?';return}
+  if(ns.filter(function(x,i){return ns.indexOf(x)!==i}).length){W.err='Aynı tarihi birden fazla kez girmişsin.';return}
+ }
+ if(W.step===2){
+  var b=parseInt(W.bleed,10);
+  if(!(b>=1&&b<=14)){W.err='Regl süresi 1 ile 14 gün arasında olmalı.';return}
+  W.bleed=b;
+ }
+ if(W.step===5){
+  var rows=W.obs.filter(function(o){return o.date});
+  if(rows.some(function(o){return pd(o.date)>t})){W.err='Gelecekteki bir tarih girilemez.';return}
+  W.obs=rows;
+ }
+ if(W.step===6){
+  S.starts=W.dates.filter(Boolean).map(pd);sortStarts();
+  S.bleed=W.bleed;S.regular=W.regular;S.tracks=W.tracks.slice();
+  S.obs=[];W.obs.forEach(function(o){
+   var d=pd(o.date);
+   if(!S.obs.some(function(x){return x.d===d&&x.type===o.type}))S.obs.push({d:d,type:o.type});
+  });
+  sortObs();S.sym={};S.setup=true;save();return;
+ }
+ W.step++;
+}
+
+/* ---------- Ana ekran: Takvim ---------- */
+function todayLines(ti,m,t){
+ if(!S.starts.length)return ['Başlamak için son regl başlangıç tarihini kaydet.'];
+ if(!ti)return ['Bugün için tahmin yok. Yeni regl başlangıcını kaydettiğinde tahminler güncellenir.'];
+ if(!ti.c.len)return ['Bugün döngünün '+ti.cd+'. günü.','Kişisel tahmin için bir regl başlangıç tarihi daha gerekli.'];
+ if(ti.late)return ['Bugün döngünün '+ti.cd+'. günü. Tahmini regl tarihin geçmiş olabilir.','Regl başladıysa kaydedersen tahminler güncellenir.'];
+ var L=[],first='Bugün döngünün '+ti.cd+'. günü. ';
+ if(ti.actualPeriod)first+='Kaydına göre regl dönemindesin.';
+ else if(ti.phase==='period')first+='Tahmini olarak regl dönemindesin.';
+ else if(ti.phase==='follicular')first+='Tahmini olarak foliküler fazdasın.';
+ else if(ti.phase==='fertile')first+='Tahmini olarak foliküler fazdasın. Yumurtlama dönemine yaklaşıyor olabilirsin.';
+ else if(ti.phase==='ovulation')first+='Tahmini olarak ovülasyon aralığındasın.';
+ else first+='Tahmini olarak luteal fazdasın.';
+ L.push(first);
+ if(ti.phase==='ovulation')L.push('Bu günlerde ovülasyon gerçekleşmesi tahmin ediliyor.');
+ else if(t<ti.ovRange[0]&&ti.ovRange[0]-t<=3)L.push('Önümüzdeki birkaç gün içinde ovülasyon gerçekleşmesi tahmin ediliyor.');
+ if(ti.phase!=='period'&&ti.dn<=10){
+  var s='Regl başlangıcına yaklaşık '+ti.dn+' gün kaldı.',ex=expected(t,ti);
+  if(ex.length)s+=' Önceki döngülerinde bu dönemde '+lc(SYM[ex[0][0]])+' kaydetmiştin.';
+  L.push(s);
+ }
+ if(ti.pms==='onset')L.push('Geçmiş kayıtlarına göre PMS belirtilerinin başlayabileceği aralıktasın.');
+ return L;
+}
+function moodReply(k,ti){
+ var base={iyi:'Ne güzel, iyi hissetmene sevindim.',enerjik:'Harika, bugünün enerjisini keyifle kullan.',sakin:'Sakin bir gün seni bekliyor olabilir, tadını çıkar.',yorgun:'Kendine biraz dinlenme zamanı tanıyabilirsin.',gergin:'Birkaç derin nefes ve kısa bir mola iyi gelebilir.',hassas:'Bugün kendine nazik davranmak için güzel bir gün olabilir.',agrili:'Geçmiş olsun. Dinlenmek veya sıcak uygulama bazı kişilere iyi gelir. Ağrın çok şiddetliyse ya da olağandışıysa bir sağlık uzmanına danış.'}[k];
+ var ph=ti&&ti.c&&ti.c.len&&!ti.late?ti.phase:null,ex='';
+ if(ph==='period'&&(k==='yorgun'||k==='agrili'||k==='hassas'))ex=' Regl döneminde bazı kişilerde böyle hissedilebilir.';
+ else if(ph==='luteal'&&(k==='yorgun'||k==='gergin'||k==='hassas'))ex=' Döngünün bu döneminde bazı kişilerde böyle hissedilebilir.';
+ return base+ex;
+}
+function moodBlock(ti){
+ var cur=S.mood[tn()],h='<div class="chips">';
+ Object.keys(MOODS).forEach(function(k){h+='<button class="chip'+(cur===k?' on':'')+(ENTER.mood===k?' pop':'')+'" data-a="mood" data-v="'+k+'">'+MOODS[k][0]+' '+MOODS[k][1]+'</button>'});
+ h+='</div>';
+ if(cur&&MOODS[cur])h+='<p class="mreply'+(ENTER.mood?' pop2':'')+'">'+moodReply(cur,ti)+'</p>';
+ return h;
+}
+function pCal(m){
+ var t=tn(),ti=info(t,m),h='<div class="card greet"><h1>Merhaba '+esc(S.name)+' 🌸</h1><p class="q">Bugün nasıl hissediyorsun?</p>'+moodBlock(ti)+'</div>';
+ h+='<div class="card hero">'+todayLines(ti,m,t).map(function(x){return '<p>'+x+'</p>'}).join('');
+ if(m.ready&&!m.late){
+  h+='<p class="mut">Tahmini sonraki regl başlangıcı: <b>'+fmt(m.next)+'</b> (olası aralık: '+fs(m.next-m.margin)+' – '+fs(m.next+m.margin)+')</p>';
+ }
+ if(m.n>0)h+='<span class="rel">'+relShort(m)+'</span>';
+ h+='</div>';
+ h+='<div class="card"><h2>Regl başlangıcı kaydet</h2><div class="row"><input type="date" id="newStart" max="'+fd(t)+'" value="'+fd(t)+'"><button class="btn" data-a="addstart">Kaydet</button></div><p class="mut" style="margin:0">Yeni kayıt girdiğinde tahminler yeniden hesaplanır.</p></div>';
+ var y=V.month.y,mo=V.month.m,first=Date.UTC(y,mo,1)/DAY,fdw=(dt(first).getUTCDay()+6)%7,dim=new Date(Date.UTC(y,mo+1,0)).getUTCDate();
+ h+='<div class="card"><div class="mh"><button class="btn sec sm" data-a="mprev">‹</button><b>'+MN[mo]+' '+y+'</b><button class="btn sec sm" data-a="mnext">›</button></div>';
+ h+='<div class="cal'+(ENTER.month?' e-month':'')+'">'+DN.map(function(x){return '<div class="dow">'+x+'</div>'}).join('');
+ for(var i=0;i<fdw;i++)h+='<div class="blank"></div>';
+ for(var dd=1;dd<=dim;dd++){
+  var d=first+dd-1,inf=info(d,m),cl='cell';
+  if(inf&&inf.phase!=='unknown')cl+=' '+inf.phase+(inf.pred?' pred':' act');
+  if(d===t)cl+=' today';
+  if(d===V.sel)cl+=' sel';
+  var dots='';
+  if(S.sym[d]&&S.sym[d].length)dots+='<i class="s"></i>';
+  if(inf&&inf.pms)dots+='<i class="p"></i>';
+  if(inf&&inf.actualOv)dots+='<i class="o"></i>';
+  h+='<button class="'+cl+'" style="--i:'+dd+'" data-a="sel" data-d="'+d+'"><span>'+dd+'</span><span class="dots">'+dots+'</span></button>';
+ }
+ h+='</div><div class="leg">'
+  +'<span><i class="sw" style="background:#b0125a"></i>Regl</span>'
+  +'<span><i class="sw" style="background:#f7b5d0"></i>Foliküler faz</span>'
+  +'<span><i class="sw" style="background:#ff2e9a"></i>Ovülasyon tahmini</span>'
+  +'<span><i class="sw" style="background:#d4a5f5"></i>Doğurganlık penceresi</span>'
+  +'<span><i class="sw" style="background:#b7c0f2"></i>Luteal faz</span></div>'
+  +'<div class="leg"><span><i class="sw" style="background:#b0125a"></i>Dolu renk: gerçek kayıt</span><span><i class="sw" style="background:rgba(176,18,90,.28);border:1.5px dashed #b0125a"></i>Kesikli, yarı saydam: tahmin</span></div>'
+  +'<div class="leg"><span><i class="sw" style="background:#3b2335;width:6px;height:6px;border-radius:50%"></i>Belirti kaydı</span><span><i class="sw" style="background:#7a3fb0;width:6px;height:6px;border-radius:50%"></i>PMS aralığı tahmini</span><span><i class="sw" style="background:#fff;border:1.5px solid #3b2335;width:6px;height:6px;border-radius:50%"></i>Ovülasyon kaydı</span></div>';
+ h+='<p class="mut" style="margin-top:8px">Bir güne dokunarak açıklamasını görebilirsin.</p></div>';
+ return h;
+}
+
+/* ---------- Gün detayı ---------- */
+function kv(a,b){return '<div class="kv"><span>'+a+'</span><span>'+b+'</span></div>'}
+function sheet(d,m){
+ var inf=info(d,m),t=tn(),dd=dt(d);
+ var h='<div class="ov'+(ENTER.sheet?' e-sheet':'')+'" data-a="bg"><div class="sh"><div class="shh"><div><b>'+fmt(d)+'</b> <span class="mut">'+DN[(dd.getUTCDay()+6)%7]+'</span></div><button class="x" data-a="close">✕</button></div>';
+ if(!inf){
+  h+='<p>'+(S.starts.length&&d<S.starts[0]?'Bu tarih ilk kayıtlı regl başlangıcından önce, tahmin yok.':(m.late&&d>t?'Yeni regl başlangıcı kaydedildiğinde bu günler için tahmin oluşturulur.':'Bu gün için henüz tahmin yok.'))+'</p>';
+ }else{
+  h+='<span class="badge '+(inf.pred?'t':'a')+'">'+(inf.pred?'Tahmin':'Gerçek kayıt')+'</span>';
+  var lab=PHL[inf.phase];
+  if(inf.actualPeriod)lab='Regl dönemi (kayıt)';
+  else if(inf.late)lab='Luteal faz · regl gecikmiş olabilir';
+  else if(inf.phase!=='unknown')lab='Tahmini: '+lc(lab).replace(/^./,function(c){return c.toLocaleUpperCase('tr')});
+  h+=kv('Evre',lab);
+  h+=kv('Döngünün günü',inf.cd+'. gün'+(inf.late?' (tahmini süre aşıldı)':''));
+  if(inf.c.len){
+   if(inf.late)h+=kv('Regl başlangıcına kalan','Henüz kaydedilmedi');
+   else if(inf.c.type==='past')h+=kv('Sonraki regl',inf.dn+' gün sonra başladı');
+   else h+=kv('Tahmini regl başlangıcına kalan','yaklaşık '+inf.dn+' gün');
+   {
+    h+=kv('Tahmini ovülasyon aralığı',rng(inf.ovRange[0],inf.ovRange[1])+(inf.obsCycle?' <span class="mut">(kayıtlı gözleme göre)</span>':''));
+    h+=kv('Doğurganlık penceresi (tahmini)',rng(inf.fert[0],inf.fert[1]));
+   }
+  }
+  if(inf.actualOv){
+   var kinds=S.obs.filter(function(o){return o.d===d}).map(function(o){return o.type==='test'?'ovülasyon testi':'gözlem'});
+   h+=kv('Ovülasyon kaydı',kinds.join(', '));
+  }
+  h+='<h4>Bu evrede yaygın belirtiler</h4><p>'+COMMON[inf.phase]+' Herkes aynı şeyi yaşamaz.</p>';
+  h+='<h4>Kişisel geçmişine göre</h4>';
+  var ex=inf.c.len?expected(d,inf):[];
+  if(ex.length)h+='<p>Önceki döngülerinde bu dönemde şunları kaydetmiştin: '+ex.map(function(e){return lc(SYM[e[0]])+' ('+e[1]+' döngüde)'}).join(', ')+'.</p>';
+  else h+='<p class="mut">Bu döneme ait geçmiş belirti kaydın henüz yok. Belirtilerini kaydettikçe burada kişisel öngörüler görünecek.</p>';
+  if(inf.pms==='onset')h+='<p>Geçmiş kayıtlarına göre PMS belirtilerinin başlaması beklenen aralıktasın (tahmin).</p>';
+  else if(inf.pms==='during')h+='<p>Önceki döngülerinde PMS belirtileri bu günlerden önce başlamıştı; belirtiler sürüyor olabilir (tahmin).</p>';
+ }
+ if(S.mood[d]&&MOODS[S.mood[d]])h+=kv('Ruh hali',MOODS[S.mood[d]][0]+' '+MOODS[S.mood[d]][1]);
+ if(d<=t){
+  var isStart=S.starts.indexOf(d)>=0;
+  h+='<h4>Kayıt</h4><div class="chips">';
+  h+=isStart?'<button class="chip on" data-a="delstart" data-d="'+d+'">Regl başlangıcı ✕</button>':'<button class="chip" data-a="addstartday" data-d="'+d+'">Bu gün regl başladı</button>';
+  [['test','Ovülasyon testi pozitif'],['gozlem','Ovülasyon gözlemi']].forEach(function(o){
+   var on=S.obs.some(function(x){return x.d===d&&x.type===o[0]});
+   h+='<button class="chip'+(on?' on':'')+'" data-a="tgobs" data-d="'+d+'" data-v="'+o[0]+'">'+o[1]+'</button>';
+  });
+  h+='</div><h4>Belirtiler</h4><div class="chips">';
+  Object.keys(SYM).forEach(function(k){
+   var on=(S.sym[d]||[]).indexOf(k)>=0;
+   h+='<button class="chip'+(on?' on':'')+'" data-a="tgsym" data-d="'+d+'" data-v="'+k+'">'+SYM[k]+'</button>';
+  });
+  h+='</div>';
+ }else h+='<p class="mut" style="margin-top:10px">Gelecekteki günler için kayıt girilemez.</p>';
+ h+='<p class="disc">'+DISC+'</p></div></div>';
+ return h;
+}
+
+/* ---------- İstatistikler ---------- */
+function chart(m){
+ var L=m.lens.slice(-12);
+ if(!L.length||!m.ready)return '<p class="mut">Döngü uzunluğu için en az 2 regl başlangıcı gerekir. Yeni kayıt bekleniyor.</p>';
+ var off=m.lens.length-L.length,Wd=320,H=180,pl=30,pr=8,pt=18,pb=28;
+ var mx=Math.max(5,Math.ceil(Math.max.apply(null,L.concat([m.avgAll]))/5)*5);
+ var step=(Wd-pl-pr)/L.length,bw=Math.min(18,step*0.55);
+ function y(v){return pt+(H-pt-pb)*(1-v/mx)}
+ var yb=y(0),s='<svg viewBox="0 0 '+Wd+' '+H+'" width="100%" role="img" aria-label="Döngüden döngüye uzunluk grafiği">';
+ [0,mx/2,mx].forEach(function(v){
+  s+='<line x1="'+pl+'" x2="'+(Wd-pr)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#f0dde7" stroke-width="1"/><text x="'+(pl-4)+'" y="'+(y(v)+3)+'" font-size="10" text-anchor="end" fill="#7b6173">'+v+'</text>';
+ });
+ var mi=L.indexOf(Math.min.apply(null,L)),ma=L.indexOf(Math.max.apply(null,L)),li=L.length-1;
+ L.forEach(function(v,i){
+  var x=pl+step*i+(step-bw)/2,yt=y(v),r=Math.min(4,bw/2);
+  s+='<path d="M'+x+','+yb+' V'+(yt+r)+' Q'+x+','+yt+' '+(x+r)+','+yt+' H'+(x+bw-r)+' Q'+(x+bw)+','+yt+' '+(x+bw)+','+(yt+r)+' V'+yb+' Z" class="bp" fill="#b0125a"><title>'+fmt(S.starts[off+i])+' → '+v+' gün</title></path>';
+  if(i===mi||i===ma||i===li)s+='<text x="'+(x+bw/2)+'" y="'+(yt-4)+'" font-size="10" text-anchor="middle" fill="#3b2335">'+v+'</text>';
+  if(L.length<=7||i%2===(L.length-1)%2)s+='<text x="'+(x+bw/2)+'" y="'+(H-10)+'" font-size="9" text-anchor="middle" fill="#7b6173">'+fs(S.starts[off+i])+'</text>';
+ });
+ s+='<line x1="'+pl+'" x2="'+(Wd-pr)+'" y1="'+y(m.avgAll)+'" y2="'+y(m.avgAll)+'" stroke="#3b2335" stroke-width="1.5" stroke-dasharray="4 3"/>';
+ return s+'</svg><p class="mut" style="margin:4px 0 0">Kesikli çizgi: ortalama ('+(Math.round(m.avgAll*10)/10)+' gün)</p>';
+}
+function stat(a,b,c){return '<div class="stat"><small>'+a+'</small><b>'+b+'</b>'+(c?'<br><em>'+c+'</em>':'')+'</div>'}
+function pStats(m){
+ var h='<h1>İstatistikler</h1><div class="card"><b>'+relShort(m)+'</b><p class="mut" style="margin:4px 0 0">'+relText(m)+'</p></div>';
+ var nd='<span class="mut" style="font-size:14px;font-weight:400">Veri yok</span>';
+ h+='<div class="card"><div class="grid2">';
+ if(m.ready){
+  h+=stat('Ortalama döngü',(Math.round(m.avgExact*10)/10)+' gün','son '+m.rec+' döngü'+(m.lens.length>m.rec?' · tümü: '+(Math.round(m.avgAll*10)/10):''));
+  h+=stat('En kısa döngü',m.min+' gün','');h+=stat('En uzun döngü',m.max+' gün','');
+ }else{
+  h+=stat('Ortalama döngü',nd,'en az 2 regl kaydı gerekli');h+=stat('En kısa döngü',nd,'');h+=stat('En uzun döngü',nd,'');
+ }
+ h+=stat('Ortalama regl süresi',S.bleed+' gün','kendi beyanın');
+ h+=stat('Ortalama luteal faz',m.lutPersonal?m.lutVal+' gün':nd,m.lutPersonal?m.lutN+' gözleme göre':'en az 3 gözlem gerekli ('+m.lutN+' var)');
+ if(m.pv.length)h+=stat('PMS belirtisi başlangıcı','regle ~'+Math.round(mean(m.pv))+' gün kala',m.pv.length+' döngüye göre');
+ else h+=stat('PMS belirtisi başlangıcı',nd,'belirti kaydı bekleniyor');
+ h+='</div></div>';
+ h+='<div class="card"><h2>Döngüden döngüye değişim</h2>'+chart(m)+(m.skipped?'<p class="mut" style="margin:6px 0 0">15 günden kısa veya 90 günden uzun '+m.skipped+' aralık, hatalı ya da eksik kayıt sayılıp ortalamaya katılmadı.</p>':'')+'</div>';
+ h+='<div class="card"><h2>Geçmiş regl başlangıçları</h2>';
+ if(!S.starts.length)h+='<p class="mut">Kayıt yok.</p>';
+ else{
+  h+='<table><tr><th>Başlangıç</th><th>Döngü uzunluğu</th></tr>';
+  for(var i=S.starts.length-1;i>=0;i--){
+   var g=i<S.starts.length-1?S.starts[i+1]-S.starts[i]+' gün':'devam eden döngü';
+   h+='<tr><td>'+fmt(S.starts[i])+'</td><td>'+g+'</td></tr>';
+  }
+  h+='</table>';
+ }
+ h+='</div><div class="card"><h2>Ovülasyon gözlemleri</h2>';
+ var tests=S.obs.filter(function(o){return o.type==='test'}),gz=S.obs.filter(function(o){return o.type==='gozlem'});
+ h+='<h3>Ovülasyon testi</h3>'+(tests.length?'<p>'+tests.map(function(o){return fmt(o.d)}).join('<br>')+'</p>':'<p class="mut">Kayıt yok.</p>');
+ h+='<h3>Kendi gözlemlerin</h3>'+(gz.length?'<p>'+gz.map(function(o){return fmt(o.d)}).join('<br>')+'</p>':'<p class="mut">Kayıt yok.</p>');
+ return h+'</div>';
+}
+
+/* ---------- Ayarlar / Kayıtlar ---------- */
+function mkCode(){
+ var m=model(),t=tn(),ti=info(t,m),p={v:1,n:S.name,d:t};
+ if(S.share.mood)p.m=S.mood[t]||null;
+ if(S.share.phase&&ti&&ti.c.len&&!ti.late)p.p=ti.phase==='period'?'period':ti.phase==='luteal'?'luteal':'follicular';
+ if(S.share.period&&ti&&ti.c.len&&!ti.late&&ti.dn!=null&&ti.dn<=5&&ti.phase!=='period')p.r=1;
+ return 'DT1.'+btoa(unescape(encodeURIComponent(JSON.stringify(p))));
+}
+function shareCard(){
+ var any=S.share.mood||S.share.phase||S.share.period;
+ var h='<div class="card"><h2>💜 Partnerle paylaş</h2><p class="mut">Sevgilin için ayrı bir partner uygulaması var. Ne paylaşılacağına yalnızca sen karar verirsin. Hiçbir şey kendiliğinden gitmez; sadece oluşturduğun kodu gönderirsen görür.</p><div class="chips">';
+ [['mood','Ruh halimi paylaş'],['phase','Döngü evremi paylaş (genel)'],['period','Regl yaklaşırken haber ver']].forEach(function(o){
+  h+='<button class="chip'+(S.share[o[0]]?' on':'')+'" data-a="tgshare" data-v="'+o[0]+'">'+o[1]+'</button>';
+ });
+ h+='</div>';
+ if(any)h+='<button class="btn sec" style="margin-top:12px" data-a="mkcode">Bugünün kodunu oluştur</button>';
+ if(V.code){
+  h+='<textarea class="codebox" id="codeBox" readonly>'+esc(V.code)+'</textarea><div class="row" style="margin-top:8px"><button class="btn" data-a="copycode">'+(V.copied?'Kopyalandı ✓':'Kopyala')+'</button></div>';
+  h+='<a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('Bugünkü durumum (partner uygulamasına yapıştır): '+V.code)+'">WhatsApp ile gönder</a>';
+ }
+ h+='<p class="mut" style="margin-top:10px">Kod, oluşturduğun günün özetidir; eski kod eski bilgiyi gösterir. Paylaşımı durdurmak için yeni kod göndermemen yeterli. Ovülasyon ve doğurganlık bilgisi hiçbir zaman paylaşılmaz.</p></div>';
+ return h;
+}
+function pSet(m){
+ var t=tn(),h='<h1>Kayıtlar ve ayarlar</h1>';
+ h+='<div class="card"><h2>Regl başlangıç tarihleri</h2>';
+ if(!S.starts.length)h+='<p class="mut">Kayıt yok.</p>';
+ for(var i=S.starts.length-1;i>=0;i--)h+='<div class="row"><span>'+fmt(S.starts[i])+'</span><button class="btn ghost sm" data-a="delstart" data-d="'+S.starts[i]+'">Sil</button></div>';
+ h+='<label class="l">Geçmiş bir tarih ekle</label><div class="row"><input type="date" id="setStart" max="'+fd(t)+'"><button class="btn sec" data-a="setadd">Ekle</button></div></div>';
+ h+='<div class="card"><h2>Ayarlar</h2><label class="l">Adın</label><input type="text" maxlength="30" value="'+esc(S.name)+'" data-in="setname"><label class="l">Regl süresi (gün)</label><input type="number" min="1" max="14" value="'+S.bleed+'" data-in="setbleed">';
+ h+='<label class="l">Döngülerin düzeni</label><select data-in="setreg">'+[['unknown','Emin değilim'],['regular','Düzenli'],['irregular','Düzensiz']].map(function(o){return '<option value="'+o[0]+'"'+(S.regular===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></div>';
+ h+='<div class="card"><h2>Ovülasyon kayıtları</h2>';
+ if(!S.obs.length)h+='<p class="mut">Kayıt yok. Takvimde bir güne dokunup test veya gözlem ekleyebilirsin.</p>';
+ S.obs.forEach(function(o){h+='<div class="row"><span>'+fmt(o.d)+' · '+(o.type==='test'?'Test':'Gözlem')+'</span><button class="btn ghost sm" data-a="delobs" data-d="'+o.d+'" data-v="'+o.type+'">Sil</button></div>'});
+ h+='</div>'+backupCard()+shareCard()+'<div class="card"><h2>Tahmin güvenilirliği</h2><p>'+relText(m)+'</p><p class="mut">1 kayıtta kişisel ortalama oluşturulmaz. 2-3 kayıtta tahmin düşük güvenilirlikle yapılır. 4-6 kayıtta geçmiş değişkenlik kullanılır. Daha fazlasında istatistikler gelişir. Düzensiz döngülerde aralıklar genişler.</p></div>';
+ h+='<div class="card"><h2>Verileri sıfırla</h2><p class="mut">Tüm kayıtların silinir ve kurulum baştan başlar.</p>';
+ h+=V.reset?'<div class="row"><button class="btn danger" data-a="resetdo">Evet, hepsini sil</button><button class="btn ghost" data-a="resetno">Vazgeç</button></div>':'<button class="btn danger" data-a="resetask">Verilerimi sil</button>';
+ return h+'</div>';
+}
+
+function main(){
+ var m=model(),h='<div class="wrap'+(ENTER.page?' e-page':'')+'">';
+ if(!storeOK)h+=WARN;
+ h+=V.tab==='cal'?pCal(m):V.tab==='stats'?pStats(m):pSet(m);
+ h+='<p class="disc">'+DISC+'</p></div>';
+ h+='<div class="nav">'+[['cal','Takvim'],['stats','İstatistik'],['set','Kayıtlar']].map(function(o){return '<button class="'+(V.tab===o[0]?'on':'')+'" data-a="tab" data-v="'+o[0]+'">'+o[1]+'</button>'}).join('')+'</div>';
+ if(V.sel!==null)h+=sheet(V.sel,m);
+ return h;
+}
+function render(){var h=S.setup?main():wiz();document.getElementById('app').innerHTML=h;ENTER={page:false,sheet:false,month:false,step:0,mood:''}}
+
+/* ---------- Olaylar ---------- */
+function addStart(d){
+ if(d>tn()||S.starts.indexOf(d)>=0)return;
+ S.starts.push(d);sortStarts();save();
+}
+document.addEventListener('click',function(e){
+ var el=e.target.closest('[data-a]');
+ if(!el)return;
+ var a=el.getAttribute('data-a');
+ if(a==='bg'&&e.target!==el)return;
+ var d=el.getAttribute('data-d')!==null?parseInt(el.getAttribute('data-d'),10):null,v=el.getAttribute('data-v'),i=parseInt(el.getAttribute('data-i'),10);
+ switch(a){
+  case 'wnext':var b0=W.step;W.prevP=b0/6*100;wnext();if(W.step!==b0)ENTER.step=1;if(S.setup){ENTER.page=true;ENTER.step=0}break;
+  case 'wback':W.err='';W.prevP=W.step/6*100;W.step=Math.max(0,W.step-1);ENTER.step=-1;break;
+  case 'wclr':W.dates[i]='';break;
+  case 'wreg':W.regular=v;break;
+  case 'wtrack':
+   if(v==='yok')W.tracks=W.tracks.indexOf('yok')>=0?[]:['yok'];
+   else{W.tracks=W.tracks.filter(function(x){return x!=='yok'});var k=W.tracks.indexOf(v);if(k>=0)W.tracks.splice(k,1);else W.tracks.push(v)}
+   break;
+  case 'wobsadd':W.obs.push({date:'',type:'test'});break;
+  case 'wobsdel':W.obs.splice(i,1);break;
+  case 'tab':V.tab=v;V.sel=null;ENTER.page=true;break;
+  case 'mprev':ENTER.month=true;V.month.m--;if(V.month.m<0){V.month.m=11;V.month.y--}break;
+  case 'mnext':ENTER.month=true;V.month.m++;if(V.month.m>11){V.month.m=0;V.month.y++}break;
+  case 'sel':V.sel=d;ENTER.sheet=true;break;
+  case 'mood':var tdy=tn();if(S.mood[tdy]===v)delete S.mood[tdy];else{S.mood[tdy]=v;ENTER.mood=v}save();break;
+  case 'close':case 'bg':V.sel=null;break;
+  case 'addstart':
+   var inp=document.getElementById('newStart');
+   if(inp&&inp.value)addStart(pd(inp.value));
+   break;
+  case 'setadd':
+   var si=document.getElementById('setStart');
+   if(si&&si.value)addStart(pd(si.value));
+   break;
+  case 'addstartday':addStart(d);break;
+  case 'delstart':S.starts=S.starts.filter(function(x){return x!==d});save();break;
+  case 'tgsym':
+   var arr=S.sym[d]||[],k2=arr.indexOf(v);
+   if(k2>=0)arr.splice(k2,1);else arr.push(v);
+   if(arr.length)S.sym[d]=arr;else delete S.sym[d];
+   save();break;
+  case 'tgobs':
+   var idx=-1;S.obs.forEach(function(o,n){if(o.d===d&&o.type===v)idx=n});
+   if(idx>=0)S.obs.splice(idx,1);else S.obs.push({d:d,type:v});
+   sortObs();save();break;
+  case 'delobs':S.obs=S.obs.filter(function(o){return !(o.d===d&&o.type===v)});save();break;
+  case 'tgshare':S.share[v]=!S.share[v];V.code='';V.copied=false;save();break;
+  case 'mkcode':V.code=mkCode();V.copied=false;break;
+  case 'copycode':
+   var ta=document.getElementById('codeBox');
+   if(ta){ta.select();try{document.execCommand('copy')}catch(e){}try{navigator.clipboard.writeText(ta.value)}catch(e){}}
+   V.copied=true;break;
+  case 'mkbackup':V.backup=mkBackup();V.bkCopied=false;break;
+  case 'copybk':
+   var bk=document.getElementById('bkBox');
+   if(bk){bk.select();try{document.execCommand('copy')}catch(e){}try{navigator.clipboard.writeText(bk.value)}catch(e){}}
+   V.bkCopied=true;break;
+  case 'wrs':W.rs=!W.rs;V.rerr='';break;
+  case 'dorestore':
+   var rb=document.getElementById('rsBox');
+   if(rb&&restore(rb.value)){V.rerr='';V.backup='';V.tab='cal';ENTER.page=true}
+   else V.rerr='Yedek kodu okunamadı. "DB1." ile başlayan kodun tamamını yapıştırdığından emin ol.';
+   break;
+  case 'resetask':V.reset=true;break;
+  case 'resetno':V.reset=false;break;
+  case 'resetdo':
+   S={setup:false,starts:[],bleed:5,regular:'unknown',tracks:[],obs:[],sym:{},mood:{},name:S.name,share:{mood:false,phase:false,period:false}};save();ENTER.page=true;
+   W.step=0;W.dates=['','','','','',''];W.bleed=5;W.regular='unknown';W.tracks=[];W.obs=[];W.err='';V.reset=false;V.tab='cal';V.sel=null;break;
+ }
+ render();
+});
+function onIn(e){
+ var el=e.target,k=el.getAttribute&&el.getAttribute('data-in');
+ if(!k)return;
+ var i=parseInt(el.getAttribute('data-i'),10);
+ if(k==='wd')W.dates[i]=el.value;
+ else if(k==='wbleed')W.bleed=el.value;
+ else if(k==='wod')W.obs[i].date=el.value;
+ else if(k==='wot')W.obs[i].type=el.value;
+ else if(e.type==='change'){
+  if(k==='setbleed'){var b=parseInt(el.value,10);if(b>=1&&b<=14){S.bleed=b;save()}render()}
+  else if(k==='setreg'){S.regular=el.value;save();render()}
+  else if(k==='setname'){S.name=el.value.trim()||'Rana';save();render()}
+ }
+}
+document.addEventListener('input',onIn);
+document.addEventListener('change',onIn);
+render();
+})();
+</script>
+</body>
+</html>

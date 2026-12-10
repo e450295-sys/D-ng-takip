@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partner</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f6f1fb;color:#2f2140;line-height:1.5;font-size:15px}
+.wrap{max-width:480px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:22px;margin:6px 0 14px}
+h2{font-size:16px;margin-bottom:8px}
+p{margin-bottom:8px}
+.mut{color:#76668a;font-size:13px}
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(60,30,100,.12)}
+.big{font-size:54px;line-height:1.1;text-align:center}
+.lab{text-align:center;font-size:18px;font-weight:700;margin:4px 0}
+.sub{text-align:center;color:#76668a;font-size:14px}
+.tag{display:inline-block;background:#efe6fb;color:#4b2a80;border-radius:999px;padding:4px 12px;font-size:13px;margin:2px 4px 2px 0}
+.warn{background:#fff3e0;color:#7a4a00;border-radius:10px;padding:10px;font-size:14px;margin-bottom:12px}
+.err{background:#fde7ec;color:#a4122f;border-radius:10px;padding:10px;font-size:14px;margin:8px 0}
+ul{list-style:none}
+li{padding:8px 0 8px 28px;border-bottom:1px solid #f0e8f8;position:relative}
+li:last-child{border-bottom:0}
+li::before{content:"💜";position:absolute;left:0;top:7px;font-size:15px}
+.ask{background:#efe6fb;border-radius:12px;padding:12px;font-size:15px;color:#3b1d6b}
+textarea{width:100%;height:96px;font:12px monospace;padding:10px;border:1px solid #d9c9ee;border-radius:10px;color:#2f2140;resize:vertical}
+.btn{background:#6a3cb3;color:#fff;border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:600;cursor:pointer;width:100%;margin-top:8px}
+.btn.ghost{background:#fff;color:#4b2a80;border:1px solid #d9c9ee}
+.btn:active{transform:scale(.97)}
+.foot{font-size:12.5px;color:#6b5a80;background:#fff;border:1px dashed #d9c9ee;border-radius:12px;padding:10px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+.wrap>*{animation:fadeUp .4s ease-out both}
+.wrap>*:nth-child(2){animation-delay:.07s}
+.wrap>*:nth-child(3){animation-delay:.14s}
+.wrap>*:nth-child(4){animation-delay:.21s}
+.wrap>*:nth-child(n+5){animation-delay:.28s}
+.big{animation:pop .5s ease-out both}
+.btn{transition:transform .12s,background-color .18s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function(){
+'use strict';
+var DAY=86400000,KEY='partner-v1';
+var MOODS={
+ iyi:['😊','İyi','İyi hissediyor. Keyfini birlikte çıkarın; küçük bir jest ya da birlikte geçirilen vakit güzel olur.'],
+ enerjik:['⚡','Enerjik','Enerjisi yüksek. Birlikte bir yürüyüş ya da küçük bir plan önermek hoşuna gidebilir.'],
+ sakin:['😌','Sakin','Sakin bir günde. Huzurunu bozmadan yanında olman yeterli.'],
+ yorgun:['😴','Yorgun','Yükünü hafiflet: yemek, ev işi ya da bir sipariş gibi küçük şeyleri üstlenebilirsin. Dinlenmesine alan aç, soru yağmuruna tutma.'],
+ gergin:['😣','Gergin','Tartışma açmamaya çalış, ona alan tanı. Dinle, çözüm dayatma, "sakin ol" deme.'],
+ hassas:['🥺','Hassas','Nazik ol, şakalarına dikkat et. Duygularını küçümseme; bir sarılma ya da "yanındayım" demek iyi gelir.'],
+ agrili:['🤕','Ağrılı','Ağrısı var. Sıcak bir içecek ya da sıcak su torbası getirebilirsin. İlaç kararını ona bırak, işleri üstlen. Ağrı çok şiddetliyse doktora gitmeyi nazikçe önerebilirsin.']
+};
+var PHASES={
+ period:['Regl döneminde','Rahat olması için ortamı kolaylaştır: sıcak bir şeyler, rahat bir akşam. Bazı kişiler bu günlerde yorgun veya ağrılı hisseder.'],
+ follicular:['Döngünün ilk yarısında','Bazı kişilerde enerji ve ruh hali bu dönemde daha yüksek olur. Birlikte aktif bir şeyler planlamak için uygun olabilir.'],
+ luteal:['Döngünün ikinci yarısında','Bazı kişilerde bu dönemde duygu dalgalanması, yorgunluk ya da hassasiyet olabilir. Sabırlı ve anlayışlı olmak fark yaratır.']
+};
+var ASK=['Bugün sana nasıl iyi gelebilirim?','Bir şeye ihtiyacın var mı, yoksa sadece yanında mı olayım?','Bugün seni ne rahatlatır?'];
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function tn(){var t=new Date();return Math.round(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/DAY)}
+function decode(code){
+ code=String(code||'').trim();
+ var m=code.match(/DT1\.([A-Za-z0-9+\/=]+)/);
+ if(!m)return null;
+ try{
+  var o=JSON.parse(decodeURIComponent(escape(atob(m[1]))));
+  if(!o||o.v!==1||typeof o.d!=='number')return null;
+  return {n:typeof o.n==='string'?o.n.slice(0,30):'Sevgilin',d:o.d,m:MOODS[o.m]?o.m:null,p:PHASES[o.p]?o.p:null,r:o.r?1:0};
+ }catch(e){return null}
+}
+function getSaved(){try{return localStorage.getItem(KEY)||''}catch(e){return ''}}
+function setSaved(v){try{if(v)localStorage.setItem(KEY,v);else localStorage.removeItem(KEY)}catch(e){}}
+var err='',code=getSaved();
+if(location.hash.indexOf('DT1.')>=0){var h=location.hash.slice(1);if(decode(h)){code=h;setSaved(code)}}
+function view(o){
+ var age=tn()-o.d,n=esc(o.n),h='<h1>💜 '+n+' için bugün</h1>';
+ if(age>0)h+='<div class="warn">Bu bilgi '+age+' gün önce paylaşılmış, güncel olmayabilir. Yeni bir kod isteyebilirsin.</div>';
+ else if(age<0)h+='<div class="warn">Kodun tarihi bugünden ileri görünüyor; cihaz saatlerini kontrol et.</div>';
+ var tips=[];
+ if(o.m){
+  var M=MOODS[o.m];
+  h+='<div class="card"><div class="big">'+M[0]+'</div><div class="lab">'+n+' '+(age===0?'bugün':'o gün')+': '+M[1].toLowerCase()+'</div></div>';
+  tips.push(M[2]);
+ }else{
+  h+='<div class="card"><div class="lab">Ruh halini paylaşmadı</div><p class="sub">Henüz bir şey seçmemiş ya da paylaşmak istememiş olabilir. Sormak en güzeli.</p></div>';
+ }
+ if(o.p){
+  h+='<div class="card"><span class="tag">'+PHASES[o.p][0]+'</span>'+(o.r?'<span class="tag">Reglin yaklaşıyor olabilir</span>':'')+'</div>';
+  tips.push(PHASES[o.p][1]);
+ }else if(o.r){
+  h+='<div class="card"><span class="tag">Reglin yaklaşıyor olabilir</span></div>';
+ }
+ if(o.r)tips.push('Regl yaklaşıyor olabilir: yorgunluk ya da hassasiyet olursa anlayışlı ol, ona biraz ekstra özen göster.');
+ if(tips.length)h+='<div class="card"><h2>Bugün nasıl davranabilirsin?</h2><ul>'+tips.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div>';
+ h+='<div class="card"><h2>Ona sorabileceğin bir cümle</h2><div class="ask">“'+esc(ASK[Math.abs(o.d)%ASK.length])+'”</div></div>';
+ h+='<p class="foot">Bunlar genel öneriler; herkes farklı hisseder. En doğrusu ona sormak ve söylediğine güvenmek. Bu bilgileri onun izniyle görüyorsun. Takvim tahminleri tıbbi ölçüm değildir.</p>';
+ h+='<button class="btn ghost" data-a="new">Yeni kod gir</button>';
+ return h;
+}
+function entry(){
+ return '<div class="wrap"><h1>💜 Partner</h1><div class="card"><h2>Sevgilinin kodunu yapıştır</h2><p class="mut">Uygulamasındaki "Partnerle paylaş" bölümünden bir kod oluşturup sana gönderebilir. Kodu buraya yapıştır; her gün yeni kod göndermesi gerekir.</p><textarea id="box" placeholder="DT1.xxxx..."></textarea>'+(err?'<div class="err">'+err+'</div>':'')+'<button class="btn" data-a="go">Göster</button></div><p class="foot">Hiçbir bilgi bir sunucuya gönderilmez. Kod yalnızca bu cihazda çözülür.</p></div>';
+}
+function render(){
+ var o=code?decode(code):null;
+ document.getElementById('app').innerHTML=o?'<div class="wrap">'+view(o)+'</div>':entry();
+}
+document.addEventListener('click',function(e){
+ var el=e.target.closest('[data-a]');if(!el)return;
+ var a=el.getAttribute('data-a');
+ if(a==='go'){
+  var v=document.getElementById('box').value;
+  if(decode(v)){code=v.trim();setSaved(code);err=''}else err='Kod okunamadı. "DT1." ile başlayan kodun tamamını yapıştırdığından emin ol.';
+ }else if(a==='new'){code='';setSaved('');err=''}
+ render();
+});
+render();
+})();
+</script>
+</body>
+</html>
